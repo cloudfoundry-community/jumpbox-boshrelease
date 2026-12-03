@@ -232,6 +232,8 @@ jobs:
           BLOB_DIR:         cf
           BLOB_NAME:        cf
           BLOB_BINARY:      cf
+          # cf in the upstream tarball is a symlink to cf8; extract the real binary
+          BLOB_SRC_BINARY:  cf8
           BLOB_DESTINATION: jumpbox/bins/cf
           BLOB_CLEANUP:     jumpbox/bins/cf
           AWS_ACCESS_KEY:   (( grab meta.aws.access_key ))

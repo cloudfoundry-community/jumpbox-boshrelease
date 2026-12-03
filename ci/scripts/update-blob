@@ -128,6 +128,11 @@ if [[ ${BLOB_SOURCE:-} =~ ^http ]]; then
   else
     curl -Lsk "$BLOB_SRC_URL"  > "../${BLOB_DIR}/${BLOB_BINARY}"
   fi
+  # catches failed downloads and symlink-only tar members, which yield 0 bytes
+  if [[ ! -s "../${BLOB_DIR}/${BLOB_BINARY}" ]]; then
+    echo >&2 "Fetched blob ../${BLOB_DIR}/${BLOB_BINARY} is empty; refusing to upload."
+    exit 1
+  fi
 fi
 
 # remove things that github-release puts in the directory that we don't want.
