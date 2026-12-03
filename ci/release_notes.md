@@ -1,16 +1,15 @@
+# New
 
-# graft
+- graft v1.49.1 (https://github.com/fivetwenty-io/graft), a
+  spruce-compatible YAML merger. `spruce` now runs graft; the original
+  spruce stays available as `spruce-orig`.
+- New property `jumpbox.spruce` (`graft`, the default, or `spruce`)
+  chooses what `spruce` runs. `sudo spruce-select graft|spruce` switches
+  it on a running jumpbox until the jumpbox job next starts (deploy,
+  restart or reboot); `spruce-select` alone shows the current choice.
 
-- Bumped graft to v1.49.1
+# Updates
 
-# credhub
-
-- Bumped credhub to v2.9.64
-
-# uaa
-
-- Bumped uaa to v0.23.0
-
-# spruce
-
-- Bumped spruce to v1.35.29
+- credhub v2.9.64
+- uaa v0.23.0
+- spruce v1.35.29 (as `spruce-orig`)
