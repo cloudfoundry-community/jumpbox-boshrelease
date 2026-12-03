@@ -13,7 +13,7 @@ jq: 1.8.2
 nats: 0.5.2
 safe: 1.27.0
 shield: 9.0.2
-spiff: 1.7.0-beta-9
+spiff: 1.7.0-beta-10
 spruce: 1.35.29
 tofu: 1.13.11
 uaa: 0.23.0

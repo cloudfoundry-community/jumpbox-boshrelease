@@ -41,3 +41,7 @@
 # bao
 
 - Bumped bao to v2.7.3
+
+# spiff
+
+- Bumped spiff to v1.7.0-beta-10

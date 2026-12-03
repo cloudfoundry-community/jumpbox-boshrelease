@@ -55,9 +55,9 @@ jumpbox/bins/shield:
   object_id: d87837fc-4d6f-4e3a-5a4b-39f227e65096
   sha: sha256:fb86087e9b0adc9f8f4813567bd2ad3c558f4288da71805b3cf73ef098f5f87a
 jumpbox/bins/spiff:
-  size: 13448394
-  object_id: 26775b04-09e8-445a-4fcf-7bb04fd3f0a2
-  sha: sha256:f0e8a5eeb5d9c4b2e00ebd08770d24af3029bf2444b3929cd4e61311c7e61f02
+  size: 14101220
+  object_id: 453b5ee3-95b2-4cd7-7994-4a9434d2ee69
+  sha: sha256:0b55aa4a11ea711317207eeffd74968bfca2a219aa4c47bd9591294f3a558e0b
 jumpbox/bins/spruce:
   size: 29796619
   object_id: 3ff264b3-a2db-44b3-7f73-49dce1338822
