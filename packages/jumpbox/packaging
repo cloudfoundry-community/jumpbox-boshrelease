@@ -22,6 +22,13 @@ chmod 0755 ${BOSH_INSTALL_TARGET}/bin/*
 # invokes the version-suffixed name (cf v6/v7 are no longer shipped).
 ln -sf cf ${BOSH_INSTALL_TARGET}/bin/cf8
 
+# graft is spruce-compatible. Keep the original spruce as spruce-orig and
+# point spruce at graft; spruce-select (jumpbox.spruce) switches the link.
+mv ${BOSH_INSTALL_TARGET}/bin/spruce ${BOSH_INSTALL_TARGET}/bin/spruce-orig
+ln -sf graft ${BOSH_INSTALL_TARGET}/bin/spruce
+cp jumpbox/spruce-select ${BOSH_INSTALL_TARGET}/bin/spruce-select
+chmod 0755 ${BOSH_INSTALL_TARGET}/bin/spruce-select
+
 # GIT
 # https://www.kernel.org/pub/software/scm/git
 # https://www.kernel.org/pub/software/scm/git/git-2.54.0.tar.gz

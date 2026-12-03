@@ -82,6 +82,12 @@ properties:
       Additional bash startup commands, to be included verbatim in the system-wide configuration.
       This can be used to provide additional conveniences or implement site-wide policy.
 
+  jumpbox.spruce:
+    default: graft
+    description: |-
+      What the `spruce` command runs: `graft` (spruce-compatible) or `spruce`
+      (the original, always available as `spruce-orig`). Applied each time the
+      jumpbox job starts; `sudo spruce-select graft|spruce` changes it until then.
   jumpbox.setup.enabled:
     default: true
     description: "enable or disbale the setup that will install rvm (only disable this if you don't have internet access)"

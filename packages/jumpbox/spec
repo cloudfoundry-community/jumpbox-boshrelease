@@ -3,13 +3,15 @@ name: jumpbox
 dependencies: []
 files:
   - jumpbox/setup
+  - jumpbox/spruce-select
 
     # pre-compiled binaries / scripts
   - jumpbox/bins/bbr
   - jumpbox/bins/bosh
   - jumpbox/bins/certstrap
   - jumpbox/bins/credhub
-  - jumpbox/bins/spruce
+  - jumpbox/bins/spruce   # installed as spruce-orig; spruce links to graft
+  - jumpbox/bins/graft
   - jumpbox/bins/fly
   - jumpbox/bins/cf      # Cloud Foundry CLI v8 (cf8 alias created in packaging)
   - jumpbox/bins/esuf

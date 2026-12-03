@@ -26,6 +26,8 @@ case $1 in
       systemctl restart ssh.service 2>/dev/null || systemctl restart sshd.service
     fi
 
+    /var/vcap/packages/jumpbox/bin/spruce-select <%= p('jumpbox.spruce') %>
+
     exec $watcher
     ;;
 

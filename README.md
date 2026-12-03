@@ -94,7 +94,8 @@ Precompiled binaries / scripts:
   - safe 1.9.0
   - shield 9.0.1
   - spiff 1.0.8
-  - spruce 1.35.7
+  - spruce 1.35.7 (as spruce-orig; spruce links to graft, see spruce-select)
+  - graft 1.49.1
   - terraform 1.5.7
   - tofu 1.12.1
   - tmate 2.4.0

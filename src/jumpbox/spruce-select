@@ -1,0 +1,21 @@
+#!/bin/bash
+# spruce-select: choose what the `spruce` command runs on this jumpbox.
+#
+#   spruce-select          show the current choice
+#   spruce-select graft    spruce runs graft (spruce-compatible, the default)
+#   spruce-select spruce   spruce runs the original spruce (also spruce-orig)
+#
+# Changing the choice needs root. The jumpbox job re-applies the
+# jumpbox.spruce property each time it starts (deploy, restart, reboot).
+set -eu
+bin=$(dirname "$(readlink -f "$0")")
+
+case "${1:-}" in
+  "")     echo "spruce -> $(readlink "$bin/spruce")"; exit 0 ;;
+  graft)  target=graft ;;
+  spruce) target=spruce-orig ;;
+  *)      echo >&2 "usage: spruce-select [graft|spruce]"; exit 2 ;;
+esac
+
+ln -sfn "$target" "$bin/spruce"
+echo "spruce -> $target"

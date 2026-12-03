@@ -34,7 +34,9 @@ check genesis version
 check safe version
 check esuf --version
 check shield -v
+check graft --version
 check spruce --version
+check spruce-orig --version
 check spiff --version
 check uaa version
 
