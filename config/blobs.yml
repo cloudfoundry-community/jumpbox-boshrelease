@@ -34,6 +34,10 @@ jumpbox/bins/genesis:
   size: 393337
   object_id: 94f97fbc-300c-4600-4dc9-7d52de35bbea
   sha: sha256:9db85ad2bac689e7f41e6a5e0a66ed363361a4d91d1ec295bd89b08b40f40e48
+jumpbox/bins/graft:
+  size: 30884000
+  object_id: 3ac2d569-6f84-4cd9-710b-5660b2aee615
+  sha: sha256:fb5d2b8468a8c61836e3aad45b2c639d903a6c82260fd69cc6dae7df10d299c2
 jumpbox/bins/jq:
   size: 2267912
   object_id: d66f13f4-fbf3-41f2-6469-c81049a7f78e

@@ -8,6 +8,7 @@ credhub: 2.9.63
 esuf: 0.1.2
 fly: 8.3.4
 genesis: 3.0.14
+graft: 1.49.1
 jq: 1.8.2
 nats: 0.4.0
 safe: 1.27.0
