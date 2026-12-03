@@ -17,3 +17,7 @@
 # certstrap
 
 - Bumped certstrap to v1.4.1
+
+# shield
+
+- Bumped shield to v9.0.2
