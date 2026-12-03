@@ -15,9 +15,9 @@ jumpbox/bins/certstrap:
   object_id: 5fe90064-e4a4-4552-405a-be01cebd641b
   sha: sha256:811681112580439ff112c2faf55f562dc06af94e9460ab05b2869d9a72f1b9a6
 jumpbox/bins/cf:
-  size: 0
-  object_id: 2d04dad4-0bda-4598-4363-7dbd1732b977
-  sha: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  size: 27627682
+  object_id: 7519c5ee-a276-46b9-4538-66bac4efd794
+  sha: sha256:2384433973a2c014a4325d79b33db3b6bb68def8d98c790156ab1410718bb16d
 jumpbox/bins/credhub:
   size: 13224719
   object_id: 1fc7b30e-2bcb-4666-732d-299180799489
