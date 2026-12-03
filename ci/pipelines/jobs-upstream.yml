@@ -1180,7 +1180,7 @@ jobs:
       - get: openbao
         params:
           globs:
-          - bao_*_Linux_x86_64.tar.gz
+          - openbao_*_linux_amd64.tar.gz
     - task: update-openbao
       config:
         platform: linux
@@ -1202,7 +1202,7 @@ jobs:
           # openbao releases carry 300+ assets; the github-release resource
           # only lists the first page, so the glob never matches. Fetch the
           # tarball directly instead of relying on the asset download.
-          BLOB_SOURCE:      https://github.com/openbao/openbao/releases/download/v%s/bao_%s_Linux_x86_64.tar.gz
+          BLOB_SOURCE:      https://github.com/openbao/openbao/releases/download/v%s/openbao_%s_linux_amd64.tar.gz
           BLOB_DIR:         openbao
           BLOB_NAME:        bao
           BLOB_BINARY:      bao_Linux_x86_64.tar.gz
