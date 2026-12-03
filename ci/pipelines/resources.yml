@@ -197,6 +197,8 @@ resources:
       user: mandelsoft
       repository: spiff
       access_token: (( grab meta.github.access_token ))
+      # spiff only publishes 1.7.0-beta-N; semver sorts beta-10 below beta-9
+      order_by: time
 
   # natscli, the supported successor of the legacy nats pub/sub client
   - name: nats
