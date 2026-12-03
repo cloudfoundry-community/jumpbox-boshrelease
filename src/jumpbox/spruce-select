@@ -1,7 +1,7 @@
 #!/bin/bash
 # spruce-select: choose what the `spruce` command runs on this jumpbox.
 #
-#   spruce-select          show the current choice
+#   spruce-select          show the current choice (fails if it is neither)
 #   spruce-select graft    spruce runs graft (spruce-compatible, the default)
 #   spruce-select spruce   spruce runs the original spruce (also spruce-orig)
 #
@@ -11,7 +11,9 @@ set -eu
 bin=$(dirname "$(readlink -f "$0")")
 
 case "${1:-}" in
-  "")     echo "spruce -> $(readlink "$bin/spruce")"; exit 0 ;;
+  "")     cur=$(readlink "$bin/spruce" || true)
+          echo "spruce -> ${cur:-missing}"
+          [[ $cur == graft || $cur == spruce-orig ]]; exit ;;
   graft)  target=graft ;;
   spruce) target=spruce-orig ;;
   *)      echo >&2 "usage: spruce-select [graft|spruce]"; exit 2 ;;

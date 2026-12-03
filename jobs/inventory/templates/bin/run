@@ -37,6 +37,13 @@ check shield -v
 check graft --version
 check spruce --version
 check spruce-orig --version
+# graft, spruce (a link to graft or spruce-orig) and spruce-orig must all merge
+printf 'a: 1\n' > $HOME/merge-a.yml
+printf 'b: 2\n' > $HOME/merge-b.yml
+check graft       merge $HOME/merge-a.yml $HOME/merge-b.yml
+check spruce      merge $HOME/merge-a.yml $HOME/merge-b.yml
+check spruce-orig merge $HOME/merge-a.yml $HOME/merge-b.yml
+check spruce-select
 check spiff --version
 check uaa version
 
