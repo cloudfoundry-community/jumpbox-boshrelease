@@ -118,6 +118,13 @@ resources:
       repository: spruce
       access_token: (( grab meta.github.access_token ))
 
+  - name: graft
+    type: github-release
+    source:
+      user: fivetwenty-io
+      repository: graft
+      access_token: (( grab meta.github.access_token ))
+
   - name: uaa
     type: github-release
     source:
