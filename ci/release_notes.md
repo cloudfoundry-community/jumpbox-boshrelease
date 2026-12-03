@@ -29,3 +29,7 @@
 # tofu
 
 - Bumped tofu to v1.13.11
+
+# spiff
+
+- Bumped spiff to v1.7.0-beta-9
