@@ -6,3 +6,7 @@
 # credhub
 
 - Bumped credhub to v2.9.64
+
+# uaa
+
+- Bumped uaa to v0.23.0
