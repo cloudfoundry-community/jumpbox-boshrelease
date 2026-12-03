@@ -4,7 +4,7 @@ jobs:
     serial: true
     plan:
     - in_parallel:
-      - { get: git, trigger: true }
+      - { get: git, resource: git-release, trigger: true }
     - task: testflight
       config:
         platform: linux
@@ -50,7 +50,7 @@ jobs:
     plan:
     - do:
       - in_parallel:
-          - { get: git,     trigger: true,  passed: [testflight] }
+          - { get: git,     resource: git-release, trigger: true,  passed: [testflight] }
           - { get: version, trigger: true }
       - task: release-notes
         config:
@@ -102,7 +102,7 @@ jobs:
     plan:
     - do:
       - in_parallel:
-          - { get: git,     trigger: true,  passed: [pre] }
+          - { get: git,     resource: git-release, trigger: true,  passed: [pre] }
           - { get: version, trigger: false, passed: [pre], params: {pre: rc} }
       - put: version
         params: {file: version/number}
@@ -190,7 +190,7 @@ jobs:
     plan:
     - in_parallel:
         - { get: version, passed: [rc], params: {bump: final} }
-        - { get: git,     passed: [rc] }
+        - { get: git,     resource: git-release, passed: [rc] }
     - task: release
       config:
         platform: linux

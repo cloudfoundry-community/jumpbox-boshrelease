@@ -12,6 +12,19 @@ resources:
       branch:      (( grab meta.github.branch ))
       private_key: (( grab meta.github.private_key ))
 
+  # The same branch, as seen by testflight -> pre -> rc -> shipit. shipit
+  # pushes its release commit through `git`, and a put starts every job
+  # that triggers on that resource; this one only finds commits by check,
+  # and skips the release commit, so a release does not re-run testflight.
+  - name: git-release
+    type: git
+    source:
+      uri:         (( grab meta.github.uri ))
+      branch:      (( grab meta.github.branch ))
+      private_key: (( grab meta.github.private_key ))
+      commit_filter:
+        exclude: ["^release v"]
+
   - name: version
     type: semver
     source :
