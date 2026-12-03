@@ -61,6 +61,8 @@ builds:
     version: 4.3.4
   2ec9eaaf-dd25-4834-9042-56ff421b7ff9:
     version: 4.2.0
+  32070d49-03dc-4a18-41d4-35bd0df7ba40:
+    version: 5.1.7
   37539ce5-e38e-43ca-8bb0-706113e1e448:
     version: 4.3.5
   38aa4cee-b31f-41f6-8955-9441a13142eb:
