@@ -2,3 +2,7 @@
 # graft
 
 - Bumped graft to v1.49.1
+
+# credhub
+
+- Bumped credhub to v2.9.64
