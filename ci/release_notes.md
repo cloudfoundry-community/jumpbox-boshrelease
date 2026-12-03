@@ -33,3 +33,7 @@
 # spiff
 
 - Bumped spiff to v1.7.0-beta-9
+
+# nats
+
+- Bumped nats to v0.5.2
