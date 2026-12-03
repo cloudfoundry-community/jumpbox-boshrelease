@@ -74,32 +74,32 @@ jumpbox:
 - tmux 3.6b
   - libevent 2.1.12
 - tree 2.3.2
-- vim 9.2.0541
+- vim 9.2.0597
 - wget 1.25.0
 - s3cmd 2.4.0
 - zip / unzip (on stemcell)
 
 Precompiled binaries / scripts:
 - jumpbox/bins/
-  - bbr 1.9.78
-  - bosh 7.10.5
-  - certstrap 1.3.0
-  - cf 8.18.3 (cf8 alias)
-  - credhub 2.9.57
+  - bbr 1.9.83
+  - bosh 7.11.3
+  - certstrap 1.4.1
+  - cf 8.19.0 (cf8 alias)
+  - credhub 2.9.64
   - esuf 0.1.2
-  - fly 8.2.3
+  - fly 8.3.4
   - genesis 3.0.14
-  - jq 1.8.1
-  - nats 1.0.2
-  - safe 1.9.0
-  - shield 9.0.1
-  - spiff 1.0.8
-  - spruce 1.35.7 (as spruce-orig; spruce links to graft, see spruce-select)
-  - graft 1.49.1
+  - graft 1.49.1 (spruce links to it by default; see spruce-select)
+  - jq 1.8.2
+  - nats 0.5.2 (natscli)
+  - safe 1.27.0
+  - shield 9.0.2
+  - spiff 1.7.0-beta-10
+  - spruce 1.35.29 (installed as spruce-orig)
   - terraform 1.5.7
-  - tofu 1.12.1
+  - tofu 1.13.11
   - tmate 2.4.0
-  - uaa 0.20.2
+  - uaa 0.23.0
   - vault 1.14.10
-  - bao 2.5.4
-  - yq 4.53.2
+  - bao 2.7.3
+  - yq 4.54.3

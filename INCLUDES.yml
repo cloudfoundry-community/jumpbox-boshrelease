@@ -3,7 +3,7 @@
 #  This file contains version information for the
 #  components that are included in this BOSH release.
 #
-#  last updated: 2026-06-05
+#  last updated: 2026-12-03
 #
 #  vim and the pip wheels (pip/setuptools/wheel) have newer upstreams
 #  available; those bumps require a Linux build host and are tracked for
@@ -39,26 +39,29 @@ includes:
   #
 
   # CI auto-bumped
-  bbr:       '1.9.78'    # CI
-  bosh:      '7.10.5'    # CI
-  cf:        '8.18.3'    # CI    # Cloud Foundry CLI v8 (cf8 = packaging alias; v6/v7 dropped)
-  credhub:   '2.9.57'    # CI
+  bbr:       '1.9.83'    # CI
+  bosh:      '7.11.3'    # CI
+  cf:        '8.19.0'    # CI    # Cloud Foundry CLI v8 (cf8 = packaging alias; v6/v7 dropped)
+  credhub:   '2.9.64'    # CI
   esuf:      '0.1.2'     # CI
-  fly:       '8.2.3'     # CI
+  fly:       '8.3.4'     # CI
   genesis:   '3.0.14'    # CI
-  safe:      '1.9.0'     # CI
-  spruce:    '1.35.7'    # CI
-  uaa-cli:   '0.20.2'    # CI
+  graft:     '1.49.1'    # CI    # spruce-compatible; `spruce` links to it by default
+  safe:      '1.27.0'    # CI
+  spruce:    '1.35.29'   # CI    # installed as spruce-orig
+  uaa-cli:   '0.23.0'    # CI
 
-  # manually bumped
-  certstrap: '1.3.0'
-  jq:        '1.8.1'
-  nats:      '1.0.2'      # legacy nats pub/sub Go client (not modern natscli)
-  shield:    '9.0.1'
-  spiff:     '1.0.8'      # upstream stuck on betas; pinned
+  # CI-detected; bumped when a maintainer runs the job
+  certstrap: '1.4.1'
+  jq:        '1.8.2'
+  nats:      '0.5.2'      # natscli
+  shield:    '9.0.2'
+  spiff:     '1.7.0-beta-10'  # spiff++ (mandelsoft/spiff); upstream publishes betas only
+  tofu:      '1.13.11'    # opentofu — open-source terraform fork
+  bao:       '2.7.3'      # openbao — open-source vault fork
+  yq:        '4.54.3'
+
+  # pinned
   terraform: '1.5.7'      # last MPL-2.0 release (pre-BSL)
-  tofu:      '1.12.1'     # opentofu — open-source terraform fork
   tmate:     '2.4.0'      # no upstream release since 2019
   vault:     '1.14.10'    # BSL; HashiCorp relicensed after 1.14.8 (last MPL was 1.14.8)
-  bao:       '2.5.4'      # openbao — open-source vault fork
-  yq:        '4.53.2'
