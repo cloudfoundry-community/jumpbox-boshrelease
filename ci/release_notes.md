@@ -21,3 +21,7 @@
 # shield
 
 - Bumped shield to v9.0.2
+
+# yq
+
+- Bumped yq to v4.54.3
