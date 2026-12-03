@@ -10,3 +10,7 @@
 # uaa
 
 - Bumped uaa to v0.23.0
+
+# spruce
+
+- Bumped spruce to v1.35.29
