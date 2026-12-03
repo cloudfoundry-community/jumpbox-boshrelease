@@ -37,3 +37,7 @@
 # nats
 
 - Bumped nats to v0.5.2
+
+# bao
+
+- Bumped bao to v2.7.3

@@ -1,7 +1,7 @@
 jumpbox/bins/bao:
-  size: 187721400
-  object_id: c0da9f91-ccf8-430d-777e-3ac7fd153791
-  sha: sha256:4e7e04cc5d13043b9d67850d875242a42fae5c5f01aaff226a6ebba77ccc27bb
+  size: 181949236
+  object_id: 77022407-8142-406a-4d10-52637203878d
+  sha: sha256:3bc86bbae4adaa1c79bb84670a09d4add3a4a4533d8f7eae95e23127a64a6ff8
 jumpbox/bins/bbr:
   size: 18376153
   object_id: aecb5470-8abd-4dc1-5a3d-c76e06a20b60
