@@ -481,7 +481,7 @@ jobs:
         trigger: true
         params:
           globs:
-          - credhub-linux-*.tgz
+          - credhub-linux-amd64-*.tgz
     - task: update-credhub-cli
       config:
         platform: linux
@@ -503,7 +503,7 @@ jobs:
           RELEASE_DIR:      credhub-cli
           BLOB_DIR:         credhub-cli
           BLOB_NAME:        credhub
-          BLOB_BINARY:      credhub*.tgz
+          BLOB_BINARY:      credhub-linux-amd64-*.tgz
           BLOB_DESTINATION: jumpbox/bins/credhub
           BLOB_CLEANUP:     jumpbox/bins/credhub
           AWS_ACCESS_KEY:   (( grab meta.aws.access_key ))
@@ -687,7 +687,11 @@ jobs:
     plan:
     - in_parallel:
       - { get: git }
-      - { get: uaa, trigger: true }
+      - get: uaa
+        trigger: true
+        params:
+          globs:
+          - uaa-linux-amd64-*
     - task: update-uaa-cli
       config:
         platform: linux
@@ -708,7 +712,7 @@ jobs:
           REPO_OUT:         pushme
           BLOB_DIR:         uaa
           BLOB_NAME:        uaa
-          BLOB_BINARY:      uaa-linux-amd64
+          BLOB_BINARY:      uaa-linux-amd64-*
           BLOB_DESTINATION: jumpbox/bins/uaa
           BLOB_CLEANUP:     jumpbox/bins/uaa
           AWS_ACCESS_KEY:   (( grab meta.aws.access_key ))
