@@ -25,3 +25,7 @@
 # yq
 
 - Bumped yq to v4.54.3
+
+# tofu
+
+- Bumped tofu to v1.13.11
