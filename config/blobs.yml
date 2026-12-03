@@ -11,9 +11,9 @@ jumpbox/bins/bosh:
   object_id: 6c1997bb-892a-4643-7cc9-1b37574be73f
   sha: sha256:e2f56ddb71605ee08712e90910844bcbfc12ea37fab0af0850b124441d2861ab
 jumpbox/bins/certstrap:
-  size: 6658633
-  object_id: 5fe90064-e4a4-4552-405a-be01cebd641b
-  sha: sha256:811681112580439ff112c2faf55f562dc06af94e9460ab05b2869d9a72f1b9a6
+  size: 9883780
+  object_id: 3b8e66a8-b5dc-46ef-5b0c-6fb60efddc5a
+  sha: sha256:fa9d18d8c8788c95f7b189e8621552024f16bc788d8330df236580a323d83ecc
 jumpbox/bins/cf:
   size: 27627682
   object_id: 7519c5ee-a276-46b9-4538-66bac4efd794

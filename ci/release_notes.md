@@ -13,3 +13,7 @@
 - credhub v2.9.64
 - uaa v0.23.0
 - spruce v1.35.29 (as `spruce-orig`)
+
+# certstrap
+
+- Bumped certstrap to v1.4.1
