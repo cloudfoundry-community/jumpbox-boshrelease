@@ -1,0 +1,244 @@
+---
+#
+# ci/pipeline.yml
+#
+# Pipeline structure file for a BOSH Release pipeline
+#
+# DO NOT MAKE CHANGES TO THIS FILE.  Instead, modify
+# ci/settings.yml and override what needs overridden.
+# This uses spruce, so you have some options there.
+#
+# author:  James Hunt <james@niftylogic.com>
+# created: 2016-03-30
+
+meta:
+  name:     (( param "Please name your pipeline" ))
+  release:  (( grab meta.name ))
+  target:   (( param "Please identify the name of the target Concourse CI" ))
+  url:      (( param "Please specify the full url of the target Concourse CI" ))
+  pipeline: (( concat meta.name "-boshrelease" ))
+  # Step of the first rc after a final: patch, minor or major.
+  rc_step: minor
+
+  git:
+    email:  (( param "Please provide the git email for automated commits" ))
+    name:   (( param "Please provide the git name for automated commits" ))
+
+  image:
+    name: registry.ops.scalecf.net/genesis-community/concourse
+    tag: latest
+
+  aws:
+    access_key:  (( param "Please set your AWS Access Key ID for your pipeline S3 Bucket" ))
+    secret_key:  (( param "Please set your AWS Secret Key ID for your pipeline S3 Bucket" ))
+
+  github:
+    uri:          (( concat "git@github.com:" meta.github.owner "/" meta.github.repo ))
+    owner:        (( param "Please specify the name of the user / organization that owns the Github repository" ))
+    repo:         (( param "Please specify the name of the Github repository" ))
+    branch:         develop  # testflight, rcs, blob bumps
+    release_branch: main     # finals
+    private_key:  (( param "Please generate an SSH Deployment Key for this repo and specify it here" ))
+    access_token: (( param "Please generate a Personal Access Token to be used for creating github releases (do you have a ci-bot?)" ))
+
+  bosh-lite:
+    target:     (( param "Please specify the BOSH target URI for the bosh-lite to run test deployments against" ))
+    cacert:     (( param "Please specify the BOSH Director Root CA cert" ))
+    username:   admin
+    password:   (( param "Please specify the BOSH Director admin password" ))
+    deployment: (( concat meta.name "-testflight" ))
+    stemcell_family: bosh-warden-boshlite
+
+  shout:
+    topic:    (( concat meta.name "-pipeline" ))
+    url:      (( param "Please specify the Shout! endpoint" ))
+    username: (( param "Please specify the Shout! operations username" ))
+    password: (( param "Please specify the Shout! operations password" ))
+
+    metadata:
+      build-team-name:     $BUILD_TEAM_NAME
+      build-job-name:      $BUILD_JOB_NAME
+      build-pipeline-name: $BUILD_PIPELINE_NAME
+
+    links:
+      pipeline: (( concat meta.url "/teams/$BUILD_TEAM_NAME/pipelines/$BUILD_PIPELINE_NAME" ))
+      build:    (( concat meta.shout.links.pipeline "/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME" ))
+
+
+# Every job runs ci/scripts/task, which runs a make target; the logic
+# lives in the Makefile (mk/snippets/bosh-release.mk).
+#
+#   push to develop -> testflight -> rc (manual) ... merge develop into
+#   main (PR, merge commit) -> final (manual; main's tree must have
+#   passed testflight) -> release commit on main, merged back to develop
+#
+# The *-skip-testflight jobs cut the same release without that gate;
+# the release notes then say testflight was skipped.
+
+task_config: &task
+  platform: linux
+  image_resource:
+    type: docker-image
+    source:
+      repository: (( grab meta.image.name ))
+      tag:        (( grab meta.image.tag ))
+  inputs:
+    - { name: git }
+  run:
+    path: ./git/ci/scripts/task
+
+release_params: &release_params
+  REPO_ROOT:       git
+  GIT_PRIVATE_KEY: (( grab meta.github.private_key ))
+  GIT_NAME:        (( grab meta.git.name ))
+  GIT_EMAIL:       (( grab meta.git.email ))
+  GH_TOKEN:        (( grab meta.github.access_token ))
+
+notify_success: &notify_success
+  put: notify
+  params:
+    topic:   (( concat meta.shout.topic "-$BUILD_JOB_NAME" ))
+    message: job '$BUILD_JOB_NAME' succeeded.
+    ok:      yes
+    link:    (( grab meta.shout.links.build ))
+
+notify_failure: &notify_failure
+  put: notify
+  params:
+    topic:   (( concat meta.shout.topic "-$BUILD_JOB_NAME" ))
+    message: job '$BUILD_JOB_NAME' failed.
+    ok:      no
+    link:    (( grab meta.shout.links.build ))
+
+groups:
+  - name: (( grab meta.pipeline ))
+    jobs:
+      - testflight
+      - rc
+      - rc-skip-testflight
+      - final
+      - final-skip-testflight
+
+jobs:
+  - name: testflight
+    public: true
+    serial: true
+    plan:
+      - get: git
+        resource: git-develop
+        trigger: true
+      - task: testflight
+        config:
+          <<: *task
+          run: { path: ./git/ci/scripts/task, args: [testflight] }
+          params:
+            <<: *release_params
+            BOSH_ENVIRONMENT:   (( grab meta.bosh-lite.target ))
+            BOSH_CA_CERT:       (( grab meta.bosh-lite.cacert ))
+            BOSH_CLIENT:        (( grab meta.bosh-lite.username ))
+            BOSH_CLIENT_SECRET: (( grab meta.bosh-lite.password ))
+            TESTFLIGHT_DEPLOYMENT: (( grab meta.bosh-lite.deployment ))
+            TESTFLIGHT_STEMCELL_FAMILY: (( grab meta.bosh-lite.stemcell_family ))
+            TEST_ERRANDS:       (( grab meta.test-errands || meta.test-errand || ~ ))
+    on_success: *notify_success
+    on_failure: *notify_failure
+
+  - name: rc
+    public: true
+    serial_groups: [release]
+    plan:
+      - get: git
+        resource: git-develop
+        passed: [testflight]
+      - task: rc
+        config:
+          <<: *task
+          run: { path: ./git/ci/scripts/task, args: [rc] }
+          params:
+            <<: *release_params
+            BUMP_PRERELEASE_STEP: (( grab meta.rc_step ))
+    on_success: *notify_success
+    on_failure: *notify_failure
+
+  - name: rc-skip-testflight
+    public: true
+    serial_groups: [release]
+    plan:
+      - get: git
+        resource: git-develop
+      - task: rc
+        config:
+          <<: *task
+          run: { path: ./git/ci/scripts/task, args: [rc] }
+          params:
+            <<: *release_params
+            BUMP_PRERELEASE_STEP: (( grab meta.rc_step ))
+            SKIP_TESTFLIGHT:      "yes"
+    on_success: *notify_success
+    on_failure: *notify_failure
+
+  - name: final
+    public: true
+    serial_groups: [release]
+    plan:
+      - get: git
+        resource: git-main
+      - task: final
+        config:
+          <<: *task
+          run: { path: ./git/ci/scripts/task, args: [final] }
+          params:
+            <<: *release_params
+            AWS_ACCESS_KEY: (( grab meta.aws.access_key ))
+            AWS_SECRET_KEY: (( grab meta.aws.secret_key ))
+    on_success: *notify_success
+    on_failure: *notify_failure
+
+  - name: final-skip-testflight
+    public: true
+    serial_groups: [release]
+    plan:
+      - get: git
+        resource: git-main
+      - task: final
+        config:
+          <<: *task
+          run: { path: ./git/ci/scripts/task, args: [final] }
+          params:
+            <<: *release_params
+            AWS_ACCESS_KEY:  (( grab meta.aws.access_key ))
+            AWS_SECRET_KEY:  (( grab meta.aws.secret_key ))
+            SKIP_TESTFLIGHT: "yes"
+    on_success: *notify_success
+    on_failure: *notify_failure
+
+resource_types:
+  - name: shout-notification
+    type: docker-image
+    source:
+      repository: huntprod/shout-resource
+
+resources:
+  - name: git-develop
+    type: git
+    source:
+      uri:         (( grab meta.github.uri ))
+      branch:      (( grab meta.github.branch ))
+      private_key: (( grab meta.github.private_key ))
+      fetch_tags:  true
+
+  - name: git-main
+    type: git
+    source:
+      uri:         (( grab meta.github.uri ))
+      branch:      (( grab meta.github.release_branch ))
+      private_key: (( grab meta.github.private_key ))
+      fetch_tags:  true
+
+  - name: notify
+    type: shout-notification
+    source:
+      topic:    (( grab meta.shout.topic ))
+      url:      (( grab meta.shout.url ))
+      username: (( grab meta.shout.username ))
+      password: (( grab meta.shout.password ))
