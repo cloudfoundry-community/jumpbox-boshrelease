@@ -38,8 +38,8 @@ f8b799bdc19ce88c91460a6ca3aed7ee899efa7e25ba4b4c42647968b3060e86  snippets-fetch
 b80d81edfc3ec2ed86fbba647feef721933efd59784124d0e0445856981966ca  snippets-lib.sh
 # file: snippets-manifest.sh  rev: 7dafe49c395f2cad49a28de1354716b14e42afa8  tag: v-0.2.0  vendored: 2026-12-06
 63ddd40fd404883f8e07f3d43d17e8aeaff5959432de9f03b83dbf4dfdb5e119  snippets-manifest.sh
-# file: snippets-merge.sh  rev: 7dafe49c395f2cad49a28de1354716b14e42afa8  tag: v-0.2.0  vendored: 2026-12-06
-90789a5ff701b2bc971a25c4cb451fee8278b6217b331d5de3ef2bcd80f9e08d  snippets-merge.sh
+# file: snippets-merge.sh  rev: 750578b0924cde3f390abdf1d6809136833c22df  tag: v-0.2.5  vendored: 2026-12-09
+6e5d717c75069c71c5f0c9bb7d6459c5c31fcaa06d86e3591e93c7836a073b0b  snippets-merge.sh
 # file: snippets-patch.sh  rev: 7dafe49c395f2cad49a28de1354716b14e42afa8  tag: v-0.2.0  vendored: 2026-12-06
 a9b527a155cc3889ddae95f0192273815ae35c020dd8d43c29ab4e2ec495c66a  snippets-patch.sh
 # file: snippets-pin.sh  rev: 7dafe49c395f2cad49a28de1354716b14e42afa8  tag: v-0.2.0  vendored: 2026-12-06
