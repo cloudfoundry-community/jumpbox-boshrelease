@@ -75,9 +75,9 @@ jumpbox/bins/tofu:
   object_id: 19e714dc-506b-476a-4ad8-d732ca20d774
   sha: sha256:932936976b1de05f122dd3ead932364280a1078d0cc960345646d3656c9251a6
 jumpbox/bins/uaa:
-  size: 12927136
-  object_id: f2ba96e7-4aa9-412a-50be-a535ed58cc7e
-  sha: sha256:231ce8268ecdd7629da6d7d11caf9da7e7cb97927214cbbf3a6e437e84cb2470
+  size: 14217376
+  object_id: 1b03fbca-97a0-4b85-54bc-43d56afa522e
+  sha: sha256:a37da2e092ad9337888eafa960c3afe22474386cc6fc540eebbe25ffcb902d64
 jumpbox/bins/vault:
   size: 374448283
   object_id: 80a60c96-54cf-4731-6e01-3d35c80854ab
