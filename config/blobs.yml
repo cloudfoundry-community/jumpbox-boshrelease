@@ -7,9 +7,9 @@ jumpbox/bins/bbr:
   object_id: aecb5470-8abd-4dc1-5a3d-c76e06a20b60
   sha: sha256:365394ae2bc67761ac9754f1031d348180350cec4996fc5982e4d986aced4a62
 jumpbox/bins/bosh:
-  size: 73203037
-  object_id: 6c1997bb-892a-4643-7cc9-1b37574be73f
-  sha: sha256:e2f56ddb71605ee08712e90910844bcbfc12ea37fab0af0850b124441d2861ab
+  size: 79565174
+  object_id: 335cb292-50f6-4e0c-5c9a-77f2c4113706
+  sha: sha256:e4cf796a3a8ed9b19110b0ac43e90add0f8f659230d8cfa89fe235f417069465
 jumpbox/bins/certstrap:
   size: 9883780
   object_id: 3b8e66a8-b5dc-46ef-5b0c-6fb60efddc5a

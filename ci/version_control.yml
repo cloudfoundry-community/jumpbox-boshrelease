@@ -1,6 +1,6 @@
 bao: 2.7.3
 bbr: 1.9.83
-bosh-cli: 7.11.3
+bosh-cli: 7.11.4
 certstrap: 1.4.1
 cf: 8.19.0
 cloudfoundry-utils: 1.0.0
