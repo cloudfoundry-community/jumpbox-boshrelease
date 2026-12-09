@@ -11,7 +11,8 @@
 #
 # Degradations, always named: base unfetchable or base != as-vendored
 # checksum → two-way diff printed, file untouched. No provenance → skip,
-# pin first. DRYRUN=yes previews everything and writes nothing.
+# pin first. A full merge (no paths) also adds files upstream added after
+# the newest pinned tag. DRYRUN=yes previews everything and writes nothing.
 # Exit: 0 all clean, 1 conflicts/fallbacks/skips, 2 usage, 3 network.
 set -u
 # shellcheck disable=SC1007
@@ -98,4 +99,36 @@ while IFS="$tab" read -r path sha rev tag ven; do
         echo "$path: merged to $utag"
     fi
 done < "$tmp/entries"
+
+# Files upstream added after the newest pin are vendored too. A file that
+# upstream already had at that pin and this copy lacks was left out on
+# purpose, so it stays out. Only a full merge (no paths) adds files.
+[ $# -eq 0 ] || exit "$rc"
+btag=$(cut -f4 "$tmp/entries" | grep '^v-' | sed 's/^v-//' \
+    | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)
+bline=
+[ -z "$btag" ] || bline=$(sh "$here/snippets-fetch.sh" -m "$manifest" tag-rev "v-$btag" 2>/dev/null)
+if [ -z "$bline" ] \
+    || ! sh "$here/snippets-fetch.sh" -m "$manifest" file snippets.sha256 "${bline#* }" "$tmp/bm" 2>/dev/null \
+    || ! sh "$here/snippets-fetch.sh" -m "$manifest" file snippets.sha256 "$urev" "$tmp/um" 2>/dev/null; then
+    sl_warn "cannot list upstream files at v-${btag:-?} and $utag - new upstream files not checked"
+    exit "$rc"
+fi
+names() { awk 'NF == 2 && length($1) == 64 { print $2 }' "$1" | sort; }
+names "$tmp/bm" > "$tmp/bnames"
+cut -f1 "$tmp/entries" | sort > "$tmp/lnames"
+names "$tmp/um" | comm -23 - "$tmp/bnames" | comm -23 - "$tmp/lnames" > "$tmp/added"
+while read -r path; do
+    f="$mdir/$path"
+    if [ -e "$f" ]; then
+        sl_warn "$path: new upstream but a local file is in the way - skipped"; rc=1; continue
+    fi
+    if sl_dryrun; then
+        echo "DRYRUN: would add $path from $utag"; continue
+    fi
+    sh "$here/snippets-fetch.sh" -m "$manifest" file "$path" "$urev" "$f" || {
+        sl_warn "$path: fetch failed - not added"; rc=1; continue; }
+    sl_update_entry "$manifest" "$path" "$(sl_sha256 "$f")" "$urev" "$utag" "$(sl_today)"
+    echo "$path: added from $utag"
+done < "$tmp/added"
 exit "$rc"
