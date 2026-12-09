@@ -131,7 +131,10 @@ holds what has been released. `make help` lists the targets.
   releases and commit each new blob to `develop`, where testflight then
   tests it; `ci/version_control.yml` records the version each one
   holds. The compiled packages (git, tmux, vim, wget, tree, s3cmd) are
-  bumped by hand.
+  bumped by hand. If a blob job fails because a release had no files
+  attached when Concourse first fetched it, clear that resource's cache
+  (`fly -t <target> clear-resource-cache -r jumpbox-boshrelease/<job>`)
+  and run the job again; a plain re-run reuses the empty fetch.
 - **Pipeline.** `ci/settings.yml` holds this release's settings and
   blob jobs, `ci/pipeline.yml` the shared structure; `ci/repipe` merges
   them and sets the pipeline.
