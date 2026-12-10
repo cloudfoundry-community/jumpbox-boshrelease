@@ -112,9 +112,9 @@ holds what has been released. `make help` lists the targets.
 
 - **Testflight.** Every push to `develop` runs the `testflight` job
   in the Concourse pipeline (`ci/`): it builds a dev release, deploys
-  `ci/manifest.yml` on the Jammy stemcell, runs the `inventory` errand
-  and tears it down. `make testflight` does the same against the BOSH
-  director in your environment.
+  `ci/manifest.yml` on the Jammy, Noble and Resolute stemcells, runs
+  the `inventory` errand and tears it down. `make testflight` does the
+  same against the BOSH director in your environment.
 - **Release candidates.** The `rc` job (or `make release rc`) cuts a
   tagged GitHub prerelease from `develop`. Releases are patch releases
   unless `rc_step` in `ci/settings.yml` says `minor` or `major`.
