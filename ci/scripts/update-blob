@@ -196,15 +196,8 @@ fi
 ######
 header "Commiting and pushing changes"
 if [[ -n "$(cd "${REPO_ROOT}"; git status --porcelain)" ]]; then
-  pushd "${REPO_ROOT}"
-  cat >>ci/release_notes.md <<EOF
-
-# ${BLOB_NAME}
-
-- Bumped ${BLOB_NAME} to v${VERSION}
-EOF
-  popd
-
+  # The commit subject is the release note: make release collects
+  # "Bumped ..." subjects into the next release's dependency table.
   # GIT!
   if [[ -z $(git config --global user.email) ]]; then
     git config --global user.email "ci@starkandwayne.com"

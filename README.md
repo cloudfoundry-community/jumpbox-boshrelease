@@ -103,3 +103,38 @@ Precompiled binaries / scripts:
   - vault 1.14.10
   - bao 2.7.3
   - yq 4.54.3
+
+
+## Development and Releases
+
+Work lands on the `develop` branch through pull requests; `main`
+holds what has been released. `make help` lists the targets.
+
+- **Testflight.** Every push to `develop` runs the `testflight` job
+  in the Concourse pipeline (`ci/`): it builds a dev release, deploys
+  `ci/manifest.yml` on the Jammy, Noble and Resolute stemcells, runs
+  the `inventory` errand and tears it down. `make testflight` does the
+  same against the BOSH director in your environment.
+- **Release candidates.** The `rc` job (or `make release rc`) cuts a
+  tagged GitHub prerelease from `develop`. Releases are patch releases
+  unless `rc_step` in `ci/settings.yml` says `minor` or `major`.
+- **Final releases.** Merge `develop` into `main` with a merge commit,
+  then run the `final` job (or `make release final` on `main`). The
+  `final` job runs only once `main`'s tree has passed testflight, and
+  merges its release commit back into `develop`. The
+  `*-skip-testflight` jobs cut the same releases without that check,
+  and the release notes say so.
+- **Release notes.** Each change adds a file to `changelog.d/`; the
+  notes are assembled from those files, and the blob jobs' "Bumped …"
+  commits become a dependency table.
+- **Blob bumps.** The jobs in the `blobs` group watch upstream
+  releases and commit each new blob to `develop`, where testflight then
+  tests it; `ci/version_control.yml` records the version each one
+  holds. The compiled packages (git, tmux, vim, wget, tree, s3cmd) are
+  bumped by hand. If a blob job fails because a release had no files
+  attached when Concourse first fetched it, clear that resource's cache
+  (`fly -t <target> clear-resource-cache -r jumpbox-boshrelease/<job>`)
+  and run the job again; a plain re-run reuses the empty fetch.
+- **Pipeline.** `ci/settings.yml` holds this release's settings and
+  blob jobs, `ci/pipeline.yml` the shared structure; `ci/repipe` merges
+  them and sets the pipeline.

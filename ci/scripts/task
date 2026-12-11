@@ -1,0 +1,85 @@
+#!/bin/sh
+#
+# ci/scripts/task — pipeline task entry point
+#
+#   task testflight   make testflight, then mark the commit as passed
+#   task rc           make release rc
+#   task final        check main's tree passed testflight on develop
+#                     (unless SKIP_TESTFLIGHT=yes), make release final,
+#                     merge the release commit back into develop
+#
+# Credentials arrive as task params (environment), never as arguments:
+# GIT_PRIVATE_KEY, GH_TOKEN, AWS_ACCESS_KEY / AWS_SECRET_KEY, BOSH_*.
+# The release logic itself lives in the Makefile (mk/snippets/).
+set -eu
+
+die() { echo "task: $*" >&2; exit 1; }
+
+cd "${REPO_ROOT:-git}"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"; rm -f config/private.yml' EXIT
+
+if [ -n "${GIT_PRIVATE_KEY:-}" ]; then
+  ( umask 077; printf '%s\n' "$GIT_PRIVATE_KEY" > "$tmp/key" )
+  export GIT_SSH_COMMAND="ssh -i $tmp/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
+fi
+git config user.name  "${GIT_NAME:-CI Bot}"
+git config user.email "${GIT_EMAIL:-ci@example.invalid}"
+
+# Blobstore write access: a final uploads its blobs.
+if [ -n "${AWS_ACCESS_KEY:-}" ]; then
+  ( umask 077; cat > config/private.yml <<EOF
+---
+blobstore:
+  provider: s3
+  options:
+    access_key_id: ${AWS_ACCESS_KEY}
+    secret_access_key: ${AWS_SECRET_KEY:?AWS_SECRET_KEY must be set with AWS_ACCESS_KEY}
+EOF
+  )
+fi
+
+# The task image may lack gh; install a pinned, checksummed copy.
+if ! command -v gh > /dev/null 2>&1; then
+  v=2.83.0 sum=a5cf6cdb40fc67751adf561126b3314044779cea81ba4f254fbe8e9a69f1676f
+  curl -fsSL -o "$tmp/gh.tgz" "https://github.com/cli/cli/releases/download/v$v/gh_${v}_linux_amd64.tar.gz"
+  echo "$sum  $tmp/gh.tgz" | sha256sum -c - > /dev/null || die "gh download failed its checksum"
+  tar -xzf "$tmp/gh.tgz" -C "$tmp"
+  PATH="$tmp/gh_${v}_linux_amd64/bin:$PATH"
+fi
+
+notes=refs/notes/testflight
+fetch_notes() { git fetch -q origin "+$notes:$notes" 2> /dev/null || true; }
+
+case "${1:-}" in
+  testflight)
+    make testflight
+    # Record the pass on the commit; final looks it up by tree.
+    fetch_notes
+    git notes --ref=testflight add -f -m "testflight passed (build ${BUILD_NAME:-local})" HEAD
+    git push -q origin "$notes"
+    ;;
+  rc)
+    make release rc
+    ;;
+  final)
+    if [ "${SKIP_TESTFLIGHT:-}" != yes ]; then
+      fetch_notes
+      tree=$(git rev-parse 'HEAD^{tree}')
+      passed=$(git notes --ref=testflight list 2> /dev/null | while read -r _ c; do
+        [ "$(git rev-parse -q --verify "$c^{tree}" 2> /dev/null)" = "$tree" ] && echo "$c"
+      done | head -n 1)
+      [ -n "$passed" ] || die "no develop commit with this tree ($tree) passed testflight; run final-skip-testflight to release it anyway"
+      echo "== main's tree passed testflight as $passed"
+    fi
+    make release final RELEASE_BRANCH=main
+    release=$(git rev-parse HEAD)
+    tag=$(git describe --tags --exact-match "$release" 2> /dev/null || echo "$release")
+    git fetch -q origin refs/heads/develop
+    git checkout -q -B develop FETCH_HEAD
+    git merge -q --no-ff --no-edit -m "Merge release $tag into develop" "$release" \
+      || die "released, but merging $release back into develop conflicted; merge main into develop by hand"
+    git push -q origin HEAD:refs/heads/develop
+    ;;
+  *) die "usage: $0 testflight|rc|final" ;;
+esac

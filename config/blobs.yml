@@ -3,13 +3,13 @@ jumpbox/bins/bao:
   object_id: 77022407-8142-406a-4d10-52637203878d
   sha: sha256:3bc86bbae4adaa1c79bb84670a09d4add3a4a4533d8f7eae95e23127a64a6ff8
 jumpbox/bins/bbr:
-  size: 18376153
-  object_id: aecb5470-8abd-4dc1-5a3d-c76e06a20b60
-  sha: sha256:365394ae2bc67761ac9754f1031d348180350cec4996fc5982e4d986aced4a62
+  size: 18436782
+  object_id: bd50e7e8-5999-40dc-5266-04ba927cd8c8
+  sha: sha256:796a769d49770d53277732c89f96cb4e31cd2c02881db64f024dc46285145000
 jumpbox/bins/bosh:
-  size: 73203037
-  object_id: 6c1997bb-892a-4643-7cc9-1b37574be73f
-  sha: sha256:e2f56ddb71605ee08712e90910844bcbfc12ea37fab0af0850b124441d2861ab
+  size: 79565174
+  object_id: 335cb292-50f6-4e0c-5c9a-77f2c4113706
+  sha: sha256:e4cf796a3a8ed9b19110b0ac43e90add0f8f659230d8cfa89fe235f417069465
 jumpbox/bins/certstrap:
   size: 9883780
   object_id: 3b8e66a8-b5dc-46ef-5b0c-6fb60efddc5a
@@ -35,9 +35,9 @@ jumpbox/bins/genesis:
   object_id: 94f97fbc-300c-4600-4dc9-7d52de35bbea
   sha: sha256:9db85ad2bac689e7f41e6a5e0a66ed363361a4d91d1ec295bd89b08b40f40e48
 jumpbox/bins/graft:
-  size: 30884000
-  object_id: 3ac2d569-6f84-4cd9-710b-5660b2aee615
-  sha: sha256:fb5d2b8468a8c61836e3aad45b2c639d903a6c82260fd69cc6dae7df10d299c2
+  size: 30998688
+  object_id: 4fabca2c-c583-4841-7ec2-ce161462ad8a
+  sha: sha256:6c5b6babc011e66168098ce2ddfc8a4a40e1367c50e34e16b320455ec7d46655
 jumpbox/bins/jq:
   size: 2267912
   object_id: d66f13f4-fbf3-41f2-6469-c81049a7f78e
@@ -47,9 +47,9 @@ jumpbox/bins/nats:
   object_id: 00ba53d0-eb1e-48b7-5648-ec5a9e0d062c
   sha: sha256:857671d469f38130c956bcff98edccb9392bb226cfc77bade241d328291958a3
 jumpbox/bins/safe:
-  size: 15572004
-  object_id: 48f24970-bd23-4417-77c2-eb3c8a3a23c4
-  sha: sha256:876fbbdb5f69634f64d0d6342f290ceb7a781f252e6f098d3bd512bc96231437
+  size: 15674797
+  object_id: d15eba93-8845-4a19-429d-dec1654ab44e
+  sha: sha256:fd32150244afd05625d2941bc4b57e6d3b0e642b4436a21409be3de7bd9c9b2f
 jumpbox/bins/shield:
   size: 10552320
   object_id: d87837fc-4d6f-4e3a-5a4b-39f227e65096
@@ -59,9 +59,9 @@ jumpbox/bins/spiff:
   object_id: 453b5ee3-95b2-4cd7-7994-4a9434d2ee69
   sha: sha256:0b55aa4a11ea711317207eeffd74968bfca2a219aa4c47bd9591294f3a558e0b
 jumpbox/bins/spruce:
-  size: 29796619
-  object_id: 3ff264b3-a2db-44b3-7f73-49dce1338822
-  sha: sha256:71a912eed3290a8d372242a602ddf4d9e10eb6b689ba67d8addee60ccad694f1
+  size: 29908516
+  object_id: d211c6d9-1dfe-4531-5558-cc63852d7a16
+  sha: sha256:988b781e8350f4dc2cab4fc3238dc7a95f86d46099fba471acd00fb56f70ef9e
 jumpbox/bins/terraform:
   size: 65200128
   object_id: 0850e513-b730-4688-7919-9fec9fcfbfc7
@@ -75,9 +75,9 @@ jumpbox/bins/tofu:
   object_id: 19e714dc-506b-476a-4ad8-d732ca20d774
   sha: sha256:932936976b1de05f122dd3ead932364280a1078d0cc960345646d3656c9251a6
 jumpbox/bins/uaa:
-  size: 12927136
-  object_id: f2ba96e7-4aa9-412a-50be-a535ed58cc7e
-  sha: sha256:231ce8268ecdd7629da6d7d11caf9da7e7cb97927214cbbf3a6e437e84cb2470
+  size: 14217376
+  object_id: 1b03fbca-97a0-4b85-54bc-43d56afa522e
+  sha: sha256:a37da2e092ad9337888eafa960c3afe22474386cc6fc540eebbe25ffcb902d64
 jumpbox/bins/vault:
   size: 374448283
   object_id: 80a60c96-54cf-4731-6e01-3d35c80854ab

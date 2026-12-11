@@ -1,6 +1,6 @@
 bao: 2.7.3
-bbr: 1.9.83
-bosh-cli: 7.11.3
+bbr: 1.9.84
+bosh-cli: 7.11.4
 certstrap: 1.4.1
 cf: 8.19.0
 cloudfoundry-utils: 1.0.0
@@ -8,14 +8,14 @@ credhub: 2.9.64
 esuf: 0.1.2
 fly: 8.3.4
 genesis: 3.0.14
-graft: 1.49.1
+graft: 1.49.2
 jq: 1.8.2
 nats: 0.5.2
-safe: 1.27.0
+safe: 1.27.1
 shield: 9.0.2
 spiff: 1.7.0-beta-10
-spruce: 1.35.29
+spruce: 1.35.30
 tofu: 1.13.11
-uaa: 0.23.0
+uaa: 0.24.0
 yq: 4.54.3
 
