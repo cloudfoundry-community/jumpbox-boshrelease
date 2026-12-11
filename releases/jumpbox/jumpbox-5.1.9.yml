@@ -1,0 +1,34 @@
+name: jumpbox
+version: 5.1.9
+commit_hash: fc56893
+uncommitted_changes: false
+jobs:
+- name: inventory
+  version: 39561cb513fa3ec3683129681eb73d02efd9bf0007d070160878901355a13d78
+  fingerprint: 39561cb513fa3ec3683129681eb73d02efd9bf0007d070160878901355a13d78
+  sha1: sha256:4a149c7f15bb73677ee69c385fc24d3ccb0714585b276f4738bb2a4f9f423a06
+  packages:
+  - jumpbox
+  - golang-1-linux
+- name: jumpbox
+  version: 359d7743231acb3583b2ebdc27d4d5670413a3c28566efa5e2f272026b788db2
+  fingerprint: 359d7743231acb3583b2ebdc27d4d5670413a3c28566efa5e2f272026b788db2
+  sha1: sha256:04fe53be0f2ff0c78f4d13aff891ab9f0e651d37004555daacc100902154d899
+  packages:
+  - jumpbox
+  - golang-1-linux
+packages:
+- name: golang-1-linux
+  version: 48a59edbcdab872874d3b1851402c38b62fbf4a70ebfbd055a9d63865f021a69
+  fingerprint: 48a59edbcdab872874d3b1851402c38b62fbf4a70ebfbd055a9d63865f021a69
+  sha1: sha256:74d221407b944acb8eca4210fe808b0515f7a7b7a7919d51f65630bfffd22046
+  dependencies: []
+- name: jumpbox
+  version: f5ccd3ca69e77252f929d7039eda50e0b4d0107d272b18df2449a52c6ed108b2
+  fingerprint: f5ccd3ca69e77252f929d7039eda50e0b4d0107d272b18df2449a52c6ed108b2
+  sha1: sha256:7302686ef97373c5e29cafa05f2969d9a800f8a2a32d00bf49948f84f88f3b3a
+  dependencies: []
+license:
+  version: 4b86670e32bed468b57a08ffdf411e9532b6c4b4cbc317768357c409c3f5b29d
+  fingerprint: 4b86670e32bed468b57a08ffdf411e9532b6c4b4cbc317768357c409c3f5b29d
+  sha1: sha256:0a6d6e210ff9b462a374d4bea12975b170dfc80bfd8a89ffb382389ab8359426
