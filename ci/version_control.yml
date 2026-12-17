@@ -4,7 +4,7 @@ bosh-cli: 7.11.4
 certstrap: 1.4.1
 cf: 8.19.0
 cloudfoundry-utils: 1.0.0
-credhub: 2.9.64
+credhub: 2.9.65
 esuf: 0.1.2
 fly: 8.3.4
 genesis: 3.0.14
